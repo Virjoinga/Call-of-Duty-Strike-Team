@@ -273,7 +273,8 @@ public class Ragdoll : MonoBehaviour
 		if (deltaTime <= 0f) return Vector3.zero;
 		float angle;
 		Vector3 axis;
-		(current * Quaternion.Inverse(previous)).ToAngleAxis(out angle, out axis);
+		Quaternion delta = current * Quaternion.Inverse(previous);
+		delta.ToAngleAxis(out angle, out axis);
 		if (angle > 180f) angle -= 360f;
 		if (Mathf.Abs(angle) < 0.0001f) return Vector3.zero;
 		return axis * (angle * Mathf.Deg2Rad / deltaTime);

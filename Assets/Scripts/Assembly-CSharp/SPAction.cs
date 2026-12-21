@@ -1338,7 +1338,7 @@ public class SPAction
 		if (ParticleFX != null)
 		{
 			ParticleSystem component = ParticleFX.GetComponent<ParticleSystem>();
-			ParticleEmitter component2 = ParticleFX.GetComponent<ParticleEmitter>();
+			LegacyParticleEmitter component2 = ParticleFX.GetComponent<LegacyParticleEmitter>();
 			Animation component3 = ParticleFX.GetComponent<Animation>();
 			if (component != null)
 			{

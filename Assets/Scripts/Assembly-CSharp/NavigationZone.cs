@@ -148,7 +148,7 @@ public class NavigationZone : MonoBehaviour
 		int num = first;
 		int num2 = 1;
 		int num3 = -1;
-		if (num < length - 1 && (mLinkArray[num, end].position - comingFrom).sqrMagnitude < (mLinkArray[num + 1, end].position - comingFrom).sqrMagnitude)
+		if (num < length - 1 && (mLinkArray[num + 1, end].position - comingFrom).sqrMagnitude > (mLinkArray[num, end].position - comingFrom).sqrMagnitude)
 		{
 			num2 = -num2;
 			num3 = -num3;

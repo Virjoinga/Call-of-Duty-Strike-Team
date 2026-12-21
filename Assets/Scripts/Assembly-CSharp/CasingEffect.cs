@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class CasingEffect
 {
-	private ParticleEmitter mEmitter;
+	private LegacyParticleEmitter mEmitter;
 
-	public CasingEffect(ParticleEmitter emitter)
+	public CasingEffect(LegacyParticleEmitter emitter)
 	{
 		mEmitter = emitter;
 	}

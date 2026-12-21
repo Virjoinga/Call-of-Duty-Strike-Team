@@ -158,7 +158,7 @@ public class FingerEventsSamplePart2 : SampleBase
 
 	private void SpawnParticles(GameObject obj)
 	{
-		ParticleEmitter componentInChildren = obj.GetComponentInChildren<ParticleEmitter>();
+		LegacyParticleEmitter componentInChildren = obj.GetComponentInChildren<LegacyParticleEmitter>();
 		if ((bool)componentInChildren)
 		{
 			componentInChildren.Emit();

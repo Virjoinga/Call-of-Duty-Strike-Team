@@ -109,7 +109,11 @@ public sealed class GameCursor : MonoBehaviour
 #if UNITY_EDITOR
             if (capture)
             {
+#if UNITY_2018_2_OR_NEWER
+                AllowEditorCursorLock();
+#else
                 UnityEditor.Unsupported.SetAllowCursorLock(true);
+#endif
                 UnityEditor.Unsupported.SetAllowCursorHide(true);
             }
 #endif
@@ -119,6 +123,29 @@ public sealed class GameCursor : MonoBehaviour
         if (Cursor.visible != !capture) Cursor.visible = !capture;
 #endif
     }
+
+#if UNITY_EDITOR && UNITY_2018_2_OR_NEWER
+    // Unity 2018.2 made Unsupported.SetAllowCursorLock internal and gave it a "reason" argument.
+    // Clearing the reason "Other" is what the old SetAllowCursorLock(true) did (it undoes the editor's Escape).
+    private static System.Reflection.MethodInfo sAllowCursorLock;
+    private static object[] sAllowCursorLockArgs;
+
+    private static void AllowEditorCursorLock()
+    {
+        if (sAllowCursorLock == null)
+        {
+            System.Reflection.MethodInfo method = typeof(UnityEditor.Unsupported).GetMethod("SetAllowCursorLock",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+            if (method == null) return;
+            System.Reflection.ParameterInfo[] parameters = method.GetParameters();
+            if (parameters.Length == 1) sAllowCursorLockArgs = new object[] { true };
+            else if (parameters.Length == 2) sAllowCursorLockArgs = new object[] { true, System.Enum.Parse(parameters[1].ParameterType, "Other") };
+            else return;
+            sAllowCursorLock = method;
+        }
+        sAllowCursorLock.Invoke(null, sAllowCursorLockArgs);
+    }
+#endif
 
 #if UNITY_EDITOR
     private void EditorTick()

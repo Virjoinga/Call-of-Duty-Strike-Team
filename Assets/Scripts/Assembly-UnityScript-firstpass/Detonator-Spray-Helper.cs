@@ -32,8 +32,8 @@ public class Detonator_0020Spray_0020Helper : MonoBehaviour
 
 	public virtual void Start()
 	{
-		isReallyOn = GetComponent<ParticleEmitter>().emit;
-		GetComponent<ParticleEmitter>().emit = false;
+		isReallyOn = GetComponent<LegacyParticleEmitter>().emit;
+		GetComponent<LegacyParticleEmitter>().emit = false;
 		spawnTime = Time.time;
 		startTime = UnityEngine.Random.value * (startTimeMax - startTimeMin) + startTimeMin + Time.time;
 		stopTime = UnityEngine.Random.value * (stopTimeMax - stopTimeMin) + stopTimeMin + Time.time;
@@ -51,11 +51,11 @@ public class Detonator_0020Spray_0020Helper : MonoBehaviour
 	{
 		if (!(Time.time <= startTime))
 		{
-			GetComponent<ParticleEmitter>().emit = isReallyOn;
+			GetComponent<LegacyParticleEmitter>().emit = isReallyOn;
 		}
 		if (!(Time.time <= stopTime))
 		{
-			GetComponent<ParticleEmitter>().emit = false;
+			GetComponent<LegacyParticleEmitter>().emit = false;
 		}
 	}
 

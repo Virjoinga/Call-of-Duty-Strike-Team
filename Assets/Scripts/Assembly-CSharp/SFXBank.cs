@@ -104,8 +104,7 @@ public class SFXBank : SingletonMonoBehaviour
 					int num = soundFXData.m_audioSourceData.Count;
 					for (int k = 0; k < soundFXData2.m_audioSourceData.Count; k++)
 					{
-						AudioClip item = new AudioClip();
-						soundFXData.m_audioSourceData.Add(item);
+						soundFXData.m_audioSourceData.Add(null);
 						soundFXData.m_audioSourceData[num] = soundFXData2.m_audioSourceData[k];
 						num++;
 					}

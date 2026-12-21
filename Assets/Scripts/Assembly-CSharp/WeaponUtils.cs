@@ -392,14 +392,14 @@ public class WeaponUtils
 
 	public static CasingEffect CreateCasingEffect(Transform locator, GameObject effect)
 	{
-		ParticleEmitter particleEmitter = null;
+		LegacyParticleEmitter particleEmitter = null;
 		if (OptimisationManager.CanUseOptmisation(OptimisationManager.OptimisationType.BulletCasings) && locator != null && effect != null)
 		{
 			GameObject gameObject = UnityEngine.Object.Instantiate(effect) as GameObject;
 			gameObject.transform.parent = locator;
 			gameObject.transform.localPosition = Vector3.zero;
 			gameObject.transform.localRotation = Quaternion.Euler(0f, 0f, 0f);
-			particleEmitter = gameObject.GetComponent<ParticleEmitter>();
+			particleEmitter = gameObject.GetComponent<LegacyParticleEmitter>();
 			if (particleEmitter != null)
 			{
 				particleEmitter.emit = false;

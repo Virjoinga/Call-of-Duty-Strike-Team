@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class SwipeParticlesEmitter : MonoBehaviour
 {
-	public ParticleEmitter emitter;
+	public LegacyParticleEmitter emitter;
 
 	public float baseSpeed = 4f;
 
@@ -12,7 +12,7 @@ public class SwipeParticlesEmitter : MonoBehaviour
 	{
 		if (!emitter)
 		{
-			emitter = base.GetComponent<ParticleEmitter>();
+			emitter = base.GetComponent<LegacyParticleEmitter>();
 		}
 		emitter.emit = false;
 	}
